@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit — Multi-Tenant SaaS Starter Kit
 
-## Getting Started
+A Next.js and TypeScript workspace dashboard with a PostgreSQL/Prisma data model and Stripe billing helpers.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 20.9 or later
+- PostgreSQL
+- A Stripe account for billing integration
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Copy `.env.example` to `.env` and set `DATABASE_URL`. Add Stripe test-mode keys and a monthly Price ID to enable billing helpers.
 
-To learn more about Next.js, take a look at the following resources:
+3. Generate the Prisma client and apply the schema:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm run db:generate
+   npm run db:migrate
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Start the development server:
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Visit [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## What's included
+
+- Responsive workspace dashboard with project creation and team invitation UI demos.
+- Prisma models for users, organizations, workspace memberships, role-based access, projects, invitations, subscriptions, and activity.
+- `requireWorkspaceRole` for checking membership and minimum workspace role.
+- Stripe Checkout and Billing Portal helpers in `src/lib/stripe.ts`.
+
+The dashboard currently uses in-memory demo data. The invite dialog demonstrates the flow but does not send email. Before using this as a real product, connect authentication, persist workspace actions through server-side handlers, and call `requireWorkspaceRole` on every workspace-scoped operation. Call Stripe helpers only after validating the signed-in user's workspace membership. Configure Stripe webhooks before treating subscription state as authoritative. Do not expose server credentials in browser code.
+
+This is a newly generated starter project; its demo content and code history should not be represented as pre-existing production work.
